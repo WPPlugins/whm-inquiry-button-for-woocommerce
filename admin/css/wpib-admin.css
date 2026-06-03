@@ -1,0 +1,940 @@
+/* ==========================================================================
+   WooCommerce Product Inquiry Button — Admin v3 (Light Mode)
+   Fonts: Syne (display) + DM Sans (body) + JetBrains Mono (data)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Tokens ────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --s0: #ffffff;
+  --s1: #f8f9fc;
+  --s2: #f1f3f8;
+  --s3: #e8ebf2;
+  --s4: #dde1ec;
+
+  /* Borders */
+  --b0: rgba(0,0,0,.04);
+  --b1: rgba(0,0,0,.07);
+  --b2: rgba(0,0,0,.11);
+  --b3: rgba(0,0,0,.18);
+
+  /* Text */
+  --t0: #0f172a;
+  --t1: #1e293b;
+  --t2: #64748b;
+  --t3: #94a3b8;
+
+  /* Brand */
+  --indigo:    #6366f1;
+  --indigo-d:  #4f46e5;
+  --violet:    #7c3aed;
+  --cyan:      #0891b2;
+  --emerald:   #059669;
+  --amber:     #d97706;
+  --rose:      #e11d48;
+  --sky:       #0284c7;
+
+  /* Glows */
+  --glow-indigo: 0 0 0 3px rgba(99,102,241,.18);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow:    0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+
+  /* Radii */
+  --r2:  4px;
+  --r4:  8px;
+  --r6: 12px;
+  --r8: 16px;
+  --r12:24px;
+
+  /* Motion */
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --t1s: .15s;
+  --t2s: .22s;
+
+  /* Fonts */
+  --font-display: 'Outfit', sans-serif;
+  --font-body:    'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+.wpib-wrap, .wpib-wrap *, .wpib-wrap *::before, .wpib-wrap *::after {
+  box-sizing: border-box;
+}
+
+.wpib-wrap {
+  font-family: var(--font-body);
+  color: var(--t0);
+  max-width: 1340px;
+  padding-right: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Page Header ───────────────────────────────────────────── */
+.wpib-ph {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 0 22px;
+  border-bottom: 1px solid var(--b1);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.wpib-ph h1 {
+  font-family: var(--font-display) !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.4px !important;
+  color: var(--t0) !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2 !important;
+}
+
+.wpib-ph-icon {
+  width: 38px; height: 38px;
+  border-radius: var(--r4);
+  background: linear-gradient(135deg, var(--indigo-d), var(--violet));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  box-shadow: 0 4px 14px rgba(99,102,241,.35);
+  flex-shrink: 0;
+}
+
+.wpib-ph p {
+  margin: 6px 0 0 !important;
+  color: var(--t2) !important;
+  font-size: 14px !important;
+}
+
+.wpib-ph-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ── Metric Cards ──────────────────────────────────────────── */
+.wpib-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.wpib-metric {
+  background: var(--s0);
+  border: 1px solid var(--b1);
+  border-radius: var(--r6);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--t2s) var(--ease),
+              transform var(--t2s) var(--ease),
+              box-shadow var(--t2s) var(--ease);
+  cursor: default;
+  box-shadow: var(--shadow-sm);
+}
+
+.wpib-metric:hover {
+  border-color: var(--indigo);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.wpib-metric::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--m-bar, linear-gradient(90deg,var(--indigo-d),var(--violet)));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+  border-radius: 0 0 2px 2px;
+}
+.wpib-metric:hover::after { transform: scaleX(1); }
+
+.wpib-metric__label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .09em;
+  color: var(--t3); margin-bottom: 10px;
+}
+
+.wpib-metric__value {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 700;
+  color: var(--t0); line-height: 1; margin-bottom: 5px;
+}
+
+.wpib-metric__sub { font-size: 12px; color: var(--t2); }
+
+.wpib-metric__delta {
+  position: absolute; top: 14px; right: 14px;
+  font-size: 10.5px; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px;
+}
+
+.wpib-delta-up   { background: #d1fae5; color: #065f46; }
+.wpib-delta-down { background: #fee2e2; color: #991b1b; }
+
+.wpib-metric--total    { --m-bar: linear-gradient(90deg,var(--indigo-d),var(--violet)); }
+.wpib-metric--pending  { --m-bar: linear-gradient(90deg,var(--amber),#f97316); }
+.wpib-metric--responded{ --m-bar: linear-gradient(90deg,var(--cyan),var(--sky)); }
+.wpib-metric--converted{ --m-bar: linear-gradient(90deg,var(--emerald),var(--cyan)); }
+.wpib-metric--rate     { --m-bar: linear-gradient(90deg,var(--violet),var(--indigo)); }
+.wpib-metric--response { --m-bar: linear-gradient(90deg,var(--sky),var(--cyan)); }
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.wpib-card {
+  background: var(--s0);
+  border: 1px solid var(--b1);
+  border-radius: var(--r6);
+  padding: 24px 26px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wpib-card h2 {
+  font-family: var(--font-display) !important;
+  font-size: 16px !important; font-weight: 700 !important;
+  color: var(--t0) !important; margin: 0 0 16px !important;
+  letter-spacing: -.2px;
+}
+
+.wpib-card h3 {
+  font-family: var(--font-body) !important;
+  font-size: 14px !important; font-weight: 700 !important;
+  color: var(--t1) !important; margin: 0 0 12px !important;
+}
+
+.wpib-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 16px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--b1);
+}
+.wpib-card-head h2 { margin-bottom: 0 !important; }
+
+/* ── Grid helpers ──────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gcol2 { grid-column: span 2; }
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.wpib-tabs {
+  display: flex; gap: 3px;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: var(--r4);
+  padding: 4px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.wpib-tab {
+  padding: 8px 16px; font-size: 13px; font-weight: 600;
+  color: var(--t2) !important; text-decoration: none !important;
+  border-radius: var(--r2);
+  transition: color var(--t1s) var(--ease), background var(--t1s) var(--ease);
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; border: none; background: transparent;
+  cursor: pointer; font-family: var(--font-body);
+}
+
+.wpib-tab:hover { color: var(--t0) !important; background: var(--s2); }
+
+.wpib-tab.active {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--indigo-d), var(--violet));
+  box-shadow: 0 2px 10px rgba(99,102,241,.35);
+}
+
+.wpib-panel { display: none; }
+.wpib-panel.active { display: block; }
+
+/* ── Toggle Switch ─────────────────────────────────────────── */
+.wpib-toggle-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--b0);
+  gap: 20px;
+}
+.wpib-toggle-row:last-child { border-bottom: none; }
+
+.wpib-toggle-info strong {
+  display: block; font-size: 13.5px; font-weight: 600;
+  color: var(--t0); margin-bottom: 2px;
+}
+.wpib-toggle-info span { font-size: 12px; color: var(--t2); line-height: 1.4; }
+
+/* The switch — a styled <label> wrapping a hidden <input type="checkbox"> */
+.wpib-sw {
+  position: relative;
+  width: 46px; height: 26px;
+  flex-shrink: 0;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.wpib-sw input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+  margin: 0; padding: 0;
+  pointer-events: none;
+}
+
+.wpib-sw-track {
+  position: absolute; inset: 0;
+  background: var(--s3);
+  border: 1.5px solid var(--b2);
+  border-radius: 999px;
+  transition: background .2s var(--ease), border-color .2s;
+  pointer-events: none;
+}
+
+.wpib-sw-track::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  transition: transform .2s var(--spring), background .2s;
+}
+
+/* Checked state */
+.wpib-sw input[type="checkbox"]:checked ~ .wpib-sw-track {
+  background: var(--indigo-d);
+  border-color: var(--indigo-d);
+}
+
+.wpib-sw input[type="checkbox"]:checked ~ .wpib-sw-track::before {
+  transform: translateX(20px);
+}
+
+/* Focus ring */
+.wpib-sw input[type="checkbox"]:focus ~ .wpib-sw-track {
+  outline: none;
+  box-shadow: var(--glow-indigo);
+}
+
+/* ── Inputs ────────────────────────────────────────────────── */
+.wpib-wrap input[type=text],
+.wpib-wrap input[type=email],
+.wpib-wrap input[type=url],
+.wpib-wrap input[type=number],
+.wpib-wrap input[type=password],
+.wpib-wrap input[type=time],
+.wpib-wrap select,
+.wpib-wrap textarea {
+  font-family: var(--font-body) !important;
+  font-size: 13.5px !important;
+  background: var(--s0) !important;
+  border: 1.5px solid var(--b2) !important;
+  border-radius: var(--r2) !important;
+  color: var(--t0) !important;
+  padding: 9px 12px !important;
+  outline: none !important;
+  transition: border-color .15s, box-shadow .15s !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+}
+
+.wpib-wrap input:focus,
+.wpib-wrap select:focus,
+.wpib-wrap textarea:focus {
+  border-color: var(--indigo) !important;
+  box-shadow: var(--glow-indigo) !important;
+}
+
+.wpib-mono { font-family: var(--font-mono) !important; }
+
+.wpib-label {
+  display: block; font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--t2); margin-bottom: 7px;
+}
+
+.wpib-hint { font-size: 11.5px; color: var(--t3); margin-top: 5px; line-height: 1.5; }
+
+/* ── Color Picker Override ─────────────────────────────────── */
+/* WordPress injects .wp-picker-container — we style it cleanly */
+.wpib-wrap .wp-picker-container { display: flex; align-items: center; gap: 8px; }
+
+.wpib-wrap .wp-color-result.button {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--r2) !important;
+  border: 1.5px solid var(--b2) !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  box-shadow: var(--shadow-sm) !important;
+  cursor: pointer !important;
+  transition: border-color var(--t1s) !important;
+}
+
+.wpib-wrap .wp-color-result.button:hover {
+  border-color: var(--indigo) !important;
+}
+
+/* Hide the "Select Color" text — show only the swatch */
+.wpib-wrap .wp-color-result.button .wp-color-result-text {
+  display: none !important;
+}
+
+.wpib-wrap .wp-picker-open .wp-color-result.button {
+  border-color: var(--indigo) !important;
+  box-shadow: var(--glow-indigo) !important;
+}
+
+/* The hex input next to swatch */
+.wpib-wrap .wp-picker-input-wrap input[type=text] {
+  width: 90px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  padding: 7px 10px !important;
+}
+
+/* The iris color picker popup */
+.wpib-wrap .iris-picker { border: 1px solid var(--b2) !important; border-radius: var(--r4) !important; box-shadow: var(--shadow) !important; }
+.wpib-wrap .wp-picker-holder { z-index: 100 !important; }
+
+/* Clear button */
+.wpib-wrap .wp-picker-clear {
+  font-size: 11px !important;
+  padding: 5px 8px !important;
+  margin-left: 4px !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.wpib-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: none; cursor: pointer;
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  border-radius: var(--r2); padding: 9px 18px;
+  text-decoration: none !important;
+  transition: all .18s var(--ease);
+  white-space: nowrap; line-height: 1;
+}
+
+.wpib-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.wpib-btn--sm { padding: 5px 12px; font-size: 11.5px; }
+.wpib-btn--lg { padding: 12px 26px; font-size: 15px; font-weight: 800; }
+.wpib-btn--xl { padding: 15px 34px; font-size: 16px; font-weight: 800; }
+
+.wpib-btn--primary {
+  background: linear-gradient(135deg, var(--indigo-d), var(--violet));
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(99,102,241,.35);
+}
+.wpib-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99,102,241,.45);
+  color: #fff !important;
+}
+
+.wpib-btn--secondary {
+  background: var(--s0); color: var(--t1) !important;
+  border: 1.5px solid var(--b2);
+}
+.wpib-btn--secondary:hover { background: var(--s1); border-color: var(--b3); color: var(--t0) !important; }
+
+.wpib-btn--danger {
+  background: #fff0f3; color: var(--rose) !important;
+  border: 1.5px solid #fecdd3;
+}
+.wpib-btn--danger:hover { background: #ffe4e6; border-color: var(--rose); }
+
+.wpib-btn--success {
+  background: #ecfdf5; color: var(--emerald) !important;
+  border: 1.5px solid #a7f3d0;
+}
+.wpib-btn--success:hover { background: #d1fae5; }
+
+.wpib-btn--ghost {
+  background: var(--s1); color: var(--t2) !important;
+  border: 1.5px solid var(--b1);
+}
+.wpib-btn--ghost:hover { background: var(--s2); color: var(--t0) !important; }
+
+.wpib-btn.loading { pointer-events: none; opacity: .65; }
+.wpib-btn.loading::after {
+  content: '';
+  width: 12px; height: 12px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: wpib-spin .5s linear infinite;
+  margin-left: 4px;
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.wpib-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+
+.wpib-badge-pending  { background: #fef3c7; color: #92400e; }
+.wpib-badge-resp     { background: #cffafe; color: #155e75; }
+.wpib-badge-conv     { background: #d1fae5; color: #065f46; }
+.wpib-badge-closed   { background: #f1f5f9; color: #475569; }
+.wpib-badge-pro      { background: linear-gradient(135deg,#fef3c7,#ede9fe); color: #92400e; border: 1px solid #fde68a; }
+.wpib-badge-active   { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.wpib-badge-inactive { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.wpib-badge-new      { background: linear-gradient(135deg,var(--indigo-d),var(--violet)); color: #fff; }
+
+/* ── Notices ───────────────────────────────────────────────── */
+.wpib-notice {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 16px; border-radius: var(--r2);
+  font-size: 13px; line-height: 1.5;
+  margin-bottom: 16px; border: 1px solid transparent;
+}
+.wpib-notice--success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.wpib-notice--error   { background: #fff1f2; border-color: #fecdd3; color: #881337; }
+.wpib-notice--warning { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+.wpib-notice--info    { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+
+/* ── License Hero ──────────────────────────────────────────── */
+.wpib-license-hero {
+  background: linear-gradient(145deg, #fafbff 0%, #f3f4ff 50%, #faf5ff 100%);
+  border: 1px solid #e0e7ff;
+  border-radius: var(--r8);
+  padding: 32px;
+  margin-bottom: 22px;
+  position: relative; overflow: hidden;
+}
+
+.wpib-license-hero::before {
+  content: '';
+  position: absolute; width: 300px; height: 300px;
+  top: -100px; right: -60px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,.1), transparent 65%);
+  pointer-events: none;
+}
+
+.wpib-license-hero--active {
+  background: linear-gradient(145deg, #f0fdf4 0%, #ecfdf5 50%, #f0fdfa 100%);
+  border-color: #a7f3d0;
+}
+
+.wpib-license-hero--active::before {
+  background: radial-gradient(circle, rgba(5,150,105,.1), transparent 65%);
+}
+
+.wpib-lh-inner {
+  display: flex; align-items: center; gap: 22px;
+  position: relative; z-index: 1;
+}
+
+.wpib-lh-icon {
+  width: 68px; height: 68px;
+  border-radius: var(--r6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; flex-shrink: 0;
+  background: var(--s0); border: 1.5px solid var(--b2);
+  box-shadow: var(--shadow-sm);
+}
+
+.wpib-license-hero--active .wpib-lh-icon {
+  background: #ecfdf5; border-color: #a7f3d0;
+}
+
+.wpib-lh-body { flex: 1; min-width: 0; }
+
+.wpib-lh-status {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700; letter-spacing: -.3px;
+  color: var(--t0); margin-bottom: 4px;
+}
+.wpib-license-hero--active .wpib-lh-status { color: #065f46; }
+
+.wpib-lh-desc { font-size: 13.5px; color: var(--t2); margin-bottom: 12px; }
+
+.wpib-lh-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.wpib-lh-pill {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--t2);
+  background: var(--s0); border: 1px solid var(--b2);
+  border-radius: var(--r2); padding: 4px 10px;
+}
+.wpib-lh-pill svg { width: 12px; height: 12px; opacity: .55; flex-shrink: 0; }
+
+.wpib-lh-actions { margin-left: auto; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+
+/* ── License form card ─────────────────────────────────────── */
+.wpib-lf-card {
+  background: var(--s0); border: 1px solid var(--b1);
+  border-radius: var(--r8); overflow: hidden; margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wpib-lf-card-head {
+  background: linear-gradient(90deg, #eef2ff, #faf5ff);
+  border-bottom: 1px solid var(--b1); padding: 20px 26px;
+}
+.wpib-lf-card-head h2 {
+  font-family: var(--font-display) !important;
+  font-size: 17px !important; font-weight: 700 !important;
+  color: var(--t0) !important; margin: 0 !important;
+}
+.wpib-lf-card-head p { font-size: 13px; color: var(--t2); margin: 5px 0 0; }
+.wpib-lf-card-body { padding: 26px; }
+
+/* ── Feature grid ──────────────────────────────────────────── */
+.wpib-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 12px;
+}
+
+.wpib-feat {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r4); padding: 16px;
+  transition: border-color var(--t2s) var(--ease), transform var(--t2s) var(--ease), box-shadow var(--t2s) var(--ease);
+}
+.wpib-feat:hover {
+  border-color: var(--indigo);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.wpib-feat__ico  { font-size: 22px; margin-bottom: 9px; line-height: 1; }
+.wpib-feat__title{ font-size: 13px; font-weight: 700; color: var(--t0); margin-bottom: 4px; }
+.wpib-feat__desc { font-size: 12px; color: var(--t2); line-height: 1.5; }
+.wpib-feat__tag  {
+  display: inline-block; font-size: 9px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .07em;
+  background: linear-gradient(135deg,var(--indigo-d),var(--violet));
+  color: #fff; padding: 2px 7px; border-radius: 999px;
+  margin-bottom: 7px;
+}
+
+/* ── Table ─────────────────────────────────────────────────── */
+.wpib-table-wrap {
+  overflow-x: auto; border-radius: var(--r4);
+  border: 1px solid var(--b1);
+}
+
+.wpib-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.wpib-table thead tr { background: var(--s1); border-bottom: 1px solid var(--b2); }
+.wpib-table th {
+  padding: 11px 16px; font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--t3); text-align: left;
+}
+
+.wpib-table tbody tr { border-bottom: 1px solid var(--b0); transition: background .1s; }
+.wpib-table tbody tr:last-child { border-bottom: none; }
+.wpib-table tbody tr:hover { background: var(--s1); }
+.wpib-table td { padding: 12px 16px; vertical-align: middle; color: var(--t1); }
+.wpib-table td strong { color: var(--t0); font-weight: 600; }
+
+/* ── Bar chart (top products) ──────────────────────────────── */
+.wpib-bars { display: flex; flex-direction: column; gap: 13px; }
+.wpib-bar-row { display: flex; align-items: center; gap: 10px; }
+.wpib-bar-row__name { flex: 1; font-size: 12.5px; color: var(--t1); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.wpib-bar-row__track { flex: 2; height: 7px; background: var(--s2); border-radius: 999px; overflow: hidden; }
+.wpib-bar-row__fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg,var(--indigo-d),var(--violet)); transition: width .8s var(--ease); }
+.wpib-bar-row__n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--t0); min-width: 24px; text-align: right; }
+
+/* ── Quick actions ─────────────────────────────────────────── */
+.wpib-quick-actions {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 10px;
+}
+.wpib-qa-item {
+  background: var(--s1); border: 1.5px solid var(--b1);
+  border-radius: var(--r4); padding: 14px;
+  text-decoration: none !important;
+  transition: all .18s var(--ease);
+  display: flex; flex-direction: column; gap: 7px;
+  cursor: pointer;
+}
+.wpib-qa-item:hover { background: var(--s0); border-color: var(--indigo); transform: translateY(-2px); box-shadow: var(--shadow); }
+.wpib-qa-item__ico { font-size: 20px; }
+.wpib-qa-item__label { font-size: 13px; font-weight: 700; color: var(--t0); }
+.wpib-qa-item__sub { font-size: 11.5px; color: var(--t2); }
+
+/* ── Upgrade hero ──────────────────────────────────────────── */
+.wpib-upgrade-hero {
+  background: linear-gradient(145deg, #fafbff, #f3f4ff 50%, #faf5ff);
+  border: 1px solid #e0e7ff;
+  border-radius: var(--r8);
+  padding: 56px 44px; text-align: center;
+  position: relative; overflow: hidden; margin-bottom: 22px;
+}
+
+.wpib-upgrade-hero::before {
+  content: '';
+  position: absolute; width: 400px; height: 400px;
+  top: -150px; left: -100px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,.07), transparent 60%);
+  pointer-events: none;
+}
+.wpib-upgrade-hero::after {
+  content: '';
+  position: absolute; width: 300px; height: 300px;
+  bottom: -100px; right: -80px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.07), transparent 60%);
+  pointer-events: none;
+}
+
+.wpib-upgrade-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fffbeb; border: 1px solid #fde68a;
+  border-radius: 999px; padding: 5px 14px;
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .1em; color: #92400e; margin-bottom: 18px;
+}
+
+.wpib-upgrade-hero__title {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 800; letter-spacing: -.7px; line-height: 1.1;
+  color: var(--t0); margin-bottom: 16px; position: relative; z-index: 1;
+}
+
+.wpib-upgrade-hero__title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--indigo-d), var(--violet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.wpib-upgrade-hero__sub {
+  font-size: 17px; color: var(--t2); line-height: 1.7;
+  max-width: 540px; margin: 0 auto 32px;
+}
+
+/* ── Compare table ─────────────────────────────────────────── */
+.wpib-compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.wpib-compare-table tr { border-bottom: 1px solid var(--b0); }
+.wpib-compare-table tr:last-child { border-bottom: none; }
+.wpib-compare-table td { padding: 11px 14px; color: var(--t1); vertical-align: middle; }
+.wpib-compare-table td:not(:first-child) { text-align: center; font-size: 16px; }
+.wpib-compare-table thead tr { background: var(--s1); border-bottom: 1px solid var(--b2); }
+.wpib-compare-table thead td { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--t2); }
+.wpib-compare-table thead td:nth-child(3) { color: var(--indigo-d); }
+
+/* ── API docs table ─────────────────────────────────────────── */
+.wpib-api-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.wpib-api-table tr { border-bottom: 1px solid var(--b0); }
+.wpib-api-table tr:last-child { border-bottom: none; }
+.wpib-api-table td { padding: 9px 12px; color: var(--t1); }
+.wpib-api-table td:first-child { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--cyan); width: 52px; }
+.wpib-api-table td:nth-child(2) { font-family: var(--font-mono); color: var(--t0); }
+
+/* ── Pro lock ──────────────────────────────────────────────── */
+.wpib-pro-lock {
+  background: linear-gradient(135deg,#eef2ff,#faf5ff);
+  border: 1.5px dashed #c7d2fe; border-radius: var(--r4);
+  padding: 26px; text-align: center;
+}
+.wpib-pro-lock__ico { font-size: 30px; margin-bottom: 10px; }
+.wpib-pro-lock__title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--t0); margin-bottom: 5px; }
+.wpib-pro-lock__text { font-size: 13px; color: var(--t2); margin-bottom: 14px; line-height: 1.6; }
+
+/* ── Save bar ──────────────────────────────────────────────── */
+.wpib-save-bar {
+  position: sticky; bottom: 0;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--b2);
+  padding: 13px 26px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  z-index: 200; margin: 0 -20px;
+}
+
+.wpib-save-msg { font-size: 13px; color: var(--emerald); font-weight: 600; }
+
+/* ── Spinner ───────────────────────────────────────────────── */
+.wpib-spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid rgba(0,0,0,.1); border-top-color: var(--indigo-d);
+  border-radius: 50%; animation: wpib-spin .55s linear infinite; vertical-align: middle;
+}
+@keyframes wpib-spin { to { transform: rotate(360deg); } }
+
+/* ── New tag ───────────────────────────────────────────────── */
+.wpib-new-tag {
+  font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
+  background: linear-gradient(135deg,var(--indigo-d),var(--violet));
+  color: #fff; padding: 2px 7px; border-radius: 999px;
+  box-shadow: 0 1px 6px rgba(99,102,241,.3);
+  vertical-align: middle; margin-left: 5px;
+}
+
+/* ── Color swatch row ──────────────────────────────────────── */
+.wpib-swatch-row { display: flex; align-items: center; gap: 10px; }
+.wpib-swatch {
+  width: 34px; height: 34px; border-radius: var(--r2);
+  border: 1.5px solid var(--b2); flex-shrink: 0;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: border-color var(--t1s);
+}
+.wpib-swatch:hover { border-color: var(--indigo); }
+
+/* ── WP admin overrides ────────────────────────────────────── */
+.wpib-wrap .button-primary {
+  background: linear-gradient(135deg, var(--indigo-d), var(--violet)) !important;
+  border-color: var(--indigo-d) !important;
+  box-shadow: 0 2px 8px rgba(99,102,241,.35) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+.wpib-wrap .button-primary:hover { filter: brightness(1.07) !important; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1100px) { .g3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 782px) {
+  .wpib-metrics { grid-template-columns: 1fr 1fr; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .wpib-lh-inner { flex-direction: column; align-items: flex-start; }
+  .wpib-lh-actions { margin-left: 0; flex-direction: row; }
+  .wpib-ph { flex-direction: column; align-items: flex-start; }
+  .wpib-upgrade-hero { padding: 36px 22px; }
+  .wpib-upgrade-hero__title { font-size: 28px; }
+  .gcol2 { grid-column: span 1; }
+}
+
+/* ── Color Picker: hide the iris "Select Color" text, show only swatch ─── */
+.wpib-wrap .wp-picker-container {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap;
+}
+
+/* The swatch button — square, no text */
+.wpib-wrap .wp-color-result.button {
+  width: 38px !important;
+  height: 38px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--r2) !important;
+  border: 1.5px solid var(--b2) !important;
+  box-shadow: var(--shadow-sm) !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+
+.wpib-wrap .wp-color-result.button:hover {
+  border-color: var(--indigo) !important;
+  box-shadow: var(--glow-indigo) !important;
+}
+
+/* Hide "Select Color" text — show only the colour swatch */
+.wpib-wrap .wp-color-result-text {
+  display: none !important;
+}
+
+/* The hex text input */
+.wpib-wrap .wp-picker-input-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.wpib-wrap .wp-picker-input-wrap input[type=text] {
+  width: 90px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  padding: 8px 10px !important;
+  letter-spacing: .03em !important;
+}
+
+/* Clear button */
+.wpib-wrap .wp-picker-clear {
+  font-size: 11px !important;
+  padding: 5px 8px !important;
+  min-height: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Picker popup */
+.wpib-wrap .iris-picker {
+  border: 1px solid var(--b2) !important;
+  border-radius: var(--r4) !important;
+  box-shadow: var(--shadow) !important;
+  margin-top: 4px !important;
+}
+
+.wpib-wrap .wp-picker-holder {
+  position: absolute !important;
+  z-index: 9999 !important;
+}
+
+/* ── Fix WP footer overlapping plugin pages ──────────────────── */
+.wpib-wrap ~ #wpfooter,
+body.toplevel_page_wpib-dashboard #wpfooter,
+body.toplevel_page_wpib-inquiries #wpfooter,
+[class*="product-inquiry_page_wpib"] #wpfooter {
+  position: relative !important;
+}
+
+/* Ensure wrap pages have enough bottom padding for footer */
+.wpib-wrap { padding-bottom: 60px; }
+
+
+/* ── Button gap on frontend (public) ─────────────────────────── */
+/* Applied via admin CSS injection — actual gap is in public CSS */
+
+
+/* ── Native HTML5 color picker widget ───────────────────────── */
+.wpib-native-color-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wpib-native-color-wrap input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border: 1.5px solid var(--b2);
+  border-radius: 8px;
+  cursor: pointer;
+  background: none;
+  flex-shrink: 0;
+  transition: border-color .15s, box-shadow .15s;
+}
+.wpib-native-color-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; border-radius: 5px; }
+.wpib-native-color-wrap input[type="color"]::-webkit-color-swatch { border: none; border-radius: 5px; }
+.wpib-native-color-wrap input[type="color"]:hover { border-color: var(--indigo-d); box-shadow: 0 0 0 3px rgba(99,102,241,.15); }
+.wpib-native-color-wrap input[type="color"]:focus { outline: none; border-color: var(--indigo-d); box-shadow: 0 0 0 3px rgba(99,102,241,.2); }
+
+.wpib-native-color-wrap input[type="text"] {
+  width: 88px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 9px 10px;
+  height: 40px;
+  border: 1.5px solid var(--b2);
+  border-radius: var(--r2);
+  text-transform: uppercase;
+  box-sizing: border-box;
+  background: var(--s0);
+  color: var(--t0);
+  transition: border-color .15s;
+}
+.wpib-native-color-wrap input[type="text"]:focus {
+  outline: none;
+  border-color: var(--indigo-d);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* Hide any remaining WP color picker elements (shouldn't show, but just in case) */
+.wpib-wrap .wp-picker-container,
+.wpib-wrap .iris-picker { display: none !important; }

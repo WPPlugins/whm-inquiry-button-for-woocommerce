@@ -1,0 +1,472 @@
+/* ==========================================================================
+   WooCommerce Product Inquiry Button — Public CSS v3
+   All class names verified against wpib-public.js
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --wpib-font:      'Plus Jakarta Sans', -apple-system, sans-serif;
+  --wpib-accent:    #6366f1;
+  --wpib-accent-d:  #4f46e5;
+  --wpib-accent-g:  rgba(99,102,241,.14);
+  --wpib-bg:        #ffffff;
+  --wpib-bg2:       #f8f9fc;
+  --wpib-border:    #e4e8f0;
+  --wpib-text:      #0f1523;
+  --wpib-sub:       #4a5568;
+  --wpib-muted:     #9aa4b8;
+  --wpib-success:   #10b981;
+  --wpib-error:     #ef4444;
+  --wpib-whatsapp:  #25d366;
+  --wpib-r:         10px;
+  --wpib-r-xl:      20px;
+  --wpib-ease:      cubic-bezier(.4,0,.2,1);
+  --wpib-spring:    cubic-bezier(.34,1.56,.64,1);
+  --wpib-t:         .2s;
+  --wpib-shadow:    0 24px 64px rgba(15,21,35,.18), 0 6px 20px rgba(15,21,35,.08);
+}
+
+/* ── .wpib-wrap — the button container on product page ──────── */
+.wpib-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+  font-family: var(--wpib-font);
+}
+
+/* Gap between multiple buttons (inquiry + whatsapp + quote) */
+.wpib-button-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── .wpib-button — the trigger button ─────────────────────── */
+.wpib-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: var(--wpib-r);
+  border: none;
+  font-family: var(--wpib-font);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--wpib-t) var(--wpib-ease);
+  width: 100%;
+  letter-spacing: -.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+.wpib-button::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,.12);
+  opacity: 0;
+  transition: opacity var(--wpib-t);
+}
+.wpib-button:hover::after { opacity: 1; }
+.wpib-button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.wpib-button:active { transform: translateY(0); filter: brightness(.96); }
+
+.wpib-button svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+/* WhatsApp variant */
+.wpib-button--whatsapp {
+  background: var(--wpib-whatsapp) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(37,211,102,.35);
+}
+
+/* Quote cart variant */
+.wpib-button--quote {
+  background: transparent !important;
+  color: var(--wpib-accent) !important;
+  box-shadow: inset 0 0 0 2px var(--wpib-accent);
+}
+.wpib-button--quote:hover {
+  background: var(--wpib-accent-g) !important;
+}
+
+/* Loop / category page */
+.wpib-loop-wrap { margin: 8px 0 0; width: 100%; }
+.wpib-loop-wrap .wpib-button { padding: 9px 14px; font-size: 13px; }
+
+/* ── .wpib-overlay — full-screen backdrop ───────────────────── */
+.wpib-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 999998;
+  background: rgba(10,12,20,.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* JS adds .is-open to show the overlay */
+.wpib-overlay.is-open {
+  display: flex;
+  animation: wpib-fade-in .22s var(--wpib-ease);
+}
+
+@keyframes wpib-fade-in { from {opacity:0} to {opacity:1} }
+
+/* ── .wpib-modal ─────────────────────────────────────────────── */
+.wpib-modal {
+  background: var(--wpib-bg);
+  border-radius: var(--wpib-r-xl);
+  box-shadow: var(--wpib-shadow);
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  font-family: var(--wpib-font);
+  animation: wpib-modal-in .3s var(--wpib-spring);
+  border: 1px solid rgba(0,0,0,.04);
+}
+
+@keyframes wpib-modal-in {
+  from { transform: scale(.88) translateY(24px); opacity: 0; }
+  to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+.wpib-modal::-webkit-scrollbar { width: 4px; }
+.wpib-modal::-webkit-scrollbar-track { background: transparent; }
+.wpib-modal::-webkit-scrollbar-thumb { background: var(--wpib-border); border-radius: 999px; }
+
+/* ── .wpib-modal-head — top bar ─────────────────────────────── */
+.wpib-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px 0;
+  border-bottom: 1.5px solid var(--wpib-border);
+  padding-bottom: 16px;
+}
+
+/* .wpib-modal-title — the h text inside modal-head */
+.wpib-modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--wpib-text);
+  letter-spacing: -.3px;
+}
+
+/* .wpib-modal-close — X button */
+.wpib-modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--wpib-bg2);
+  border: 1px solid var(--wpib-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer;
+  color: var(--wpib-muted);
+  transition: all var(--wpib-t) var(--wpib-ease);
+  flex-shrink: 0;
+}
+.wpib-modal-close:hover {
+  background: var(--wpib-border);
+  color: var(--wpib-text);
+  transform: rotate(90deg);
+}
+
+/* ── .wpib-product-strip ────────────────────────────────────── */
+.wpib-product-strip {
+  display: flex; align-items: center; gap: 13px;
+  padding: 14px 24px;
+  background: var(--wpib-bg2);
+  border-bottom: 1.5px solid var(--wpib-border);
+}
+
+.wpib-product-strip__img {
+  width: 52px; height: 52px;
+  border-radius: var(--wpib-r);
+  object-fit: cover;
+  border: 1px solid var(--wpib-border);
+  flex-shrink: 0;
+}
+
+.wpib-product-strip__img-placeholder {
+  width: 52px; height: 52px;
+  border-radius: var(--wpib-r);
+  background: var(--wpib-border);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--wpib-muted);
+}
+
+.wpib-product-strip__name {
+  font-size: 13.5px; font-weight: 700; color: var(--wpib-text);
+  line-height: 1.35;
+}
+
+.wpib-product-strip__sku {
+  font-size: 11.5px; color: var(--wpib-muted); margin-top: 3px;
+}
+
+.wpib-product-strip__subtitle {
+  font-size: 12.5px; color: var(--wpib-sub);
+  padding: 7px 22px;
+  line-height: 1.5;
+}
+
+/* ── .wpib-form-wrap / .wpib-form-body ──────────────────────── */
+.wpib-form-body { padding: 20px 24px 28px; }
+
+/* ── .wpib-form ──────────────────────────────────────────────── */
+.wpib-form { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── .wpib-fg — field group ─────────────────────────────────── */
+.wpib-fg { display: flex; flex-direction: column; gap: 6px; }
+
+.wpib-fg label {
+  font-size: 12px; font-weight: 700;
+  color: var(--wpib-sub);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.wpib-fg label .req {
+  color: var(--wpib-error);
+  margin-left: 2px;
+  font-weight: 900;
+}
+
+/* ── .wpib-input / .wpib-textarea ───────────────────────────── */
+.wpib-input,
+.wpib-textarea {
+  font-family: var(--wpib-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wpib-text);
+  background: var(--wpib-bg2);
+  border: 1.5px solid var(--wpib-border);
+  border-radius: var(--wpib-r);
+  padding: 11px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--wpib-t), box-shadow var(--wpib-t), background var(--wpib-t);
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+.wpib-input::placeholder, .wpib-textarea::placeholder {
+  color: var(--wpib-muted);
+  font-weight: 400;
+}
+.wpib-input:focus, .wpib-textarea:focus {
+  border-color: var(--wpib-accent);
+  background: var(--wpib-bg);
+  box-shadow: 0 0 0 3.5px var(--wpib-accent-g);
+}
+.wpib-input.has-error, .wpib-textarea.has-error {
+  border-color: var(--wpib-error);
+  box-shadow: 0 0 0 3px rgba(239,68,68,.1);
+}
+.wpib-textarea { resize: vertical; min-height: 100px; }
+
+/* ── .wpib-field-err — per-field error text ─────────────────── */
+.wpib-field-err { font-size: 11.5px; color: var(--wpib-error); font-weight: 500; }
+
+/* ── .wpib-form-error — global form error box ──────────────── */
+.wpib-form-error {
+  background: rgba(239,68,68,.06);
+  border: 1px solid rgba(239,68,68,.2);
+  border-radius: var(--wpib-r);
+  padding: 10px 14px;
+  font-size: 13px; color: #991b1b;
+  display: none; line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ── .wpib-qty — quantity spinner ───────────────────────────── */
+.wpib-qty {
+  display: flex; align-items: stretch;
+  border: 1.5px solid var(--wpib-border);
+  border-radius: var(--wpib-r);
+  overflow: hidden;
+  height: 42px; max-width: 148px;
+}
+
+.wpib-qty-btn {
+  width: 38px; flex-shrink: 0;
+  background: var(--wpib-bg2); border: none;
+  cursor: pointer; font-size: 20px; color: var(--wpib-sub);
+  transition: all var(--wpib-t) var(--wpib-ease);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 300; line-height: 1;
+}
+.wpib-qty-btn:hover { background: var(--wpib-border); color: var(--wpib-text); }
+.wpib-qty-btn:first-child { border-right: 1.5px solid var(--wpib-border); }
+.wpib-qty-btn:last-child  { border-left:  1.5px solid var(--wpib-border); }
+
+/* .wpib-qty-input — the number input inside spinner */
+.wpib-qty-input {
+  flex: 1; border: none; text-align: center;
+  font-family: var(--wpib-font);
+  font-size: 15px; font-weight: 700; color: var(--wpib-text);
+  background: var(--wpib-bg); outline: none;
+  -moz-appearance: textfield; padding: 0;
+}
+.wpib-qty-input::-webkit-inner-spin-button,
+.wpib-qty-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* ── .wpib-submit ────────────────────────────────────────────── */
+.wpib-submit {
+  width: 100%; padding: 14px 22px; border: none;
+  border-radius: var(--wpib-r);
+  font-family: var(--wpib-font); font-size: 15px; font-weight: 800;
+  cursor: pointer; letter-spacing: -.01em;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all var(--wpib-t) var(--wpib-ease);
+  margin-top: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.wpib-submit:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+.wpib-submit:active { transform: translateY(0); box-shadow: none; }
+.wpib-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Spinner inside submit button */
+.wpib-spin {
+  display: none; width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff; border-radius: 50%;
+  animation: wpib-spin .55s linear infinite;
+}
+.wpib-submit.loading .wpib-spin { display: inline-block; }
+.wpib-submit.loading .wpib-btn-txt { opacity: .75; }
+
+@keyframes wpib-spin { to { transform: rotate(360deg); } }
+
+/* ── .wpib-success — post-submission success screen ────────── */
+.wpib-success {
+  display: none;
+  flex-direction: column; align-items: center;
+  text-align: center; padding: 42px 24px 36px; gap: 13px;
+}
+
+/* JS adds .is-visible to show it */
+.wpib-success.is-visible {
+  display: flex;
+  animation: wpib-modal-in .28s var(--wpib-spring);
+}
+
+.wpib-success__ring {
+  width: 76px; height: 76px;
+  background: rgba(16,185,129,.08);
+  border: 1.5px solid rgba(16,185,129,.22);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: wpib-pop .4s var(--wpib-spring);
+}
+@keyframes wpib-pop { from {transform:scale(.3);opacity:0} to {transform:scale(1);opacity:1} }
+
+.wpib-success__title {
+  font-size: 21px; font-weight: 800;
+  color: var(--wpib-text); letter-spacing: -.3px;
+}
+
+.wpib-success__msg {
+  font-size: 14px; color: var(--wpib-sub);
+  line-height: 1.65; max-width: 320px;
+}
+
+.wpib-success__close {
+  padding: 11px 30px; border: none;
+  border-radius: var(--wpib-r);
+  font-family: var(--wpib-font); font-size: 14px; font-weight: 800;
+  cursor: pointer; color: #fff;
+  transition: all var(--wpib-t) var(--wpib-ease); margin-top: 4px;
+  background: var(--wpib-accent);
+}
+.wpib-success__close:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+/* ── .wpib-cart-bubble — floating quote cart button ─────────── */
+.wpib-cart-bubble {
+  position: fixed; bottom: 26px; right: 26px;
+  z-index: 9990;
+  transform: scale(0) translateY(16px); opacity: 0;
+  transition: transform .35s var(--wpib-spring), opacity .25s;
+  pointer-events: none;
+}
+
+/* JS adds .is-visible */
+.wpib-cart-bubble.is-visible {
+  transform: scale(1) translateY(0); opacity: 1; pointer-events: all;
+}
+
+.wpib-cart-bubble a {
+  display: flex; align-items: center; gap: 10px;
+  color: #fff !important; text-decoration: none !important;
+  padding: 12px 20px 12px 15px; border-radius: 999px;
+  font-family: var(--wpib-font); font-size: 14px; font-weight: 700;
+  background: var(--wpib-accent);
+  box-shadow: 0 6px 22px rgba(99,102,241,.48), 0 2px 8px rgba(0,0,0,.15);
+  transition: all var(--wpib-t) var(--wpib-ease);
+}
+.wpib-cart-bubble a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99,102,241,.58); }
+
+.wpib-cart-count {
+  min-width: 20px; height: 20px;
+  background: #ef4444; color: #fff;
+  font-size: 10px; font-weight: 800;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 5px; line-height: 1;
+  animation: wpib-bounce .3s var(--wpib-spring);
+}
+@keyframes wpib-bounce { from {transform:scale(.3)} to {transform:scale(1)} }
+
+/* ── .wpib-toast ─────────────────────────────────────────────── */
+.wpib-toast {
+  position: fixed; bottom: 26px; left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  padding: 11px 20px; border-radius: 999px;
+  font-family: var(--wpib-font); font-size: 13px; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  z-index: 99999; opacity: 0; white-space: nowrap;
+  transition: opacity .2s, transform .22s var(--wpib-ease);
+  pointer-events: none;
+}
+
+/* JS adds .is-shown */
+.wpib-toast.is-shown { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.wpib-toast--success { background: #064e3b; color: #6ee7b7; border: 1px solid rgba(16,185,129,.3); }
+.wpib-toast--error   { background: #450a0a; color: #fca5a5; border: 1px solid rgba(239,68,68,.3); }
+.wpib-toast--info    { background: #1e1b4b; color: #c7d2fe; border: 1px solid rgba(99,102,241,.3); }
+
+/* ── Price on request ────────────────────────────────────────── */
+.wpib-price-on-request {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--wpib-font); font-style: italic;
+  font-size: 14px; color: #6b7280;
+  background: #f3f4f6; padding: 6px 14px;
+  border-radius: var(--wpib-r);
+  border: 1px dashed #d1d5db;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .wpib-overlay { padding: 0; align-items: flex-end; }
+  .wpib-modal {
+    border-radius: var(--wpib-r-xl) var(--wpib-r-xl) 0 0;
+    max-height: 94vh;
+    animation: wpib-modal-mobile-in .3s var(--wpib-spring);
+  }
+  @keyframes wpib-modal-mobile-in {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+  .wpib-cart-bubble { bottom: 14px; right: 14px; }
+  .wpib-toast { width: calc(100% - 28px); text-align: center; white-space: normal; }
+}
