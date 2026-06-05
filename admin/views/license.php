@@ -124,9 +124,9 @@ $svg = [
     <div class="wpib-lf-card-head">
       <h2 style="display:flex;align-items:center;gap:8px">
         <span style="color:var(--indigo-d)"><?php echo wp_kses( $svg['key'], wpib_allowed_svg_tags() ); ?></span>
-        Activate Your License
+        Activate Your Pro License
       </h2>
-      <p>Enter the license key from your purchase confirmation email.</p>
+      <p>Enter the license key from your purchase at <a href="https://wpcod.online/products/woo-product-inquiry-button-pro" target="_blank">wpcod.online</a>.</p>
     </div>
     <div class="wpib-lf-card-body">
 
@@ -171,7 +171,7 @@ $svg = [
       <li>Make sure you copy the full license key exactly as received.</li>
       <li>Each license activates on one domain. Deactivate first if moving domains.</li>
       <li>Wait a few minutes after purchasing before activating.</li>
-      <li>Still stuck? <a href="https://whmdesign.com/support" target="_blank" style="color:var(--indigo-d)">Contact support</a>.</li>
+      <li>Still stuck? <a href="mailto:support@wpcod.online" target="_blank" style="color:var(--indigo-d)">Contact support at support@wpcod.online</a>.</li>
     </ul>
   </div>
   <?php endif; ?>

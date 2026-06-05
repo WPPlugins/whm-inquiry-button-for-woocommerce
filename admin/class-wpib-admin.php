@@ -328,6 +328,16 @@ class WPIB_Admin {
         $table = esc_sql( $wpdb->prefix . 'wpib_inquiries' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
 
         switch ( $action ) {
+            case 'update_status':
+                $new_status = isset( $_POST['status'] ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : '';
+                $allowed_statuses = [ 'pending', 'responded', 'converted', 'closed' ];
+                if ( ! in_array( $new_status, $allowed_statuses, true ) ) {
+                    wp_send_json_error( [ 'message' => __( 'Invalid status.', 'whm-inquiry-button-for-woocommerce' ) ] );
+                }
+                $wpdb->update( $table, [ 'status' => $new_status, 'updated_at' => current_time( 'mysql' ) ], [ 'id' => $inquiry_id ], [ '%s', '%s' ], [ '%d' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared
+                wp_send_json_success( [ 'message' => __( 'Status updated.', 'whm-inquiry-button-for-woocommerce' ) ] );
+                break;
+
             case 'mark_responded':
             case 'mark_pending':
             case 'mark_closed':
@@ -487,7 +497,7 @@ class WPIB_Admin {
 
     // ── Private helpers ───────────────────────────────────────────────────
 
-    private function sanitize_settings( array $settings ): array {
+    public function sanitize_settings( array $settings ): array {
         // Helper: checkbox value — JS sends 'yes' when checked, '' or absent when not
         $cb = function( string $key, array $src ) use ( $settings ): string {
             $v = $src[ $key ] ?? '';

@@ -10,8 +10,8 @@
       The complete B2B & wholesale inquiry pipeline for WooCommerce. Quote Cart, WhatsApp, AI summaries, SLA tracking, CRM sync, PDF quotes — activate once, works forever.
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2">
-      <a href="https://codecanyon.net" target="_blank" class="wpib-btn wpib-btn--primary wpib-btn--xl">
-        🛒 Get Pro on Envato
+      <a href="https://wpcod.online/products/woo-product-inquiry-button-pro" target="_blank" class="wpib-btn wpib-btn--primary wpib-btn--xl">
+        🛒 Get Pro Version
       </a>
       <a href="<?php echo esc_url( admin_url('admin.php?page=wpib-license') ); ?>" class="wpib-btn wpib-btn--ghost wpib-btn--lg">
         🔑 Already purchased? Activate here
@@ -115,8 +115,8 @@
       </table>
     </div>
     <div style="margin-top:24px;text-align:center">
-      <a href="https://codecanyon.net" target="_blank" class="wpib-btn wpib-btn--primary wpib-btn--xl">
-        🚀 Get the Pro License on Envato
+      <a href="https://wpcod.online/products/woo-product-inquiry-button-pro" target="_blank" class="wpib-btn wpib-btn--primary wpib-btn--xl">
+        🚀 Get the Pro License
       </a>
     </div>
   </div>

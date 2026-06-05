@@ -139,9 +139,9 @@
   to   { transform: scale(1)   translateY(0);    opacity: 1; }
 }
 
-.wpib-modal::-webkit-scrollbar { width: 4px; }
-.wpib-modal::-webkit-scrollbar-track { background: transparent; }
-.wpib-modal::-webkit-scrollbar-thumb { background: var(--wpib-border); border-radius: 999px; }
+.wpib-modal::-webkit-scrollbar { width: 6px; }
+.wpib-modal::-webkit-scrollbar-track { background: rgba(0,0,0,.08); border-radius:999px; }
+.wpib-modal::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 999px; }
 
 /* ── .wpib-modal-head — top bar ─────────────────────────────── */
 .wpib-modal-head {
