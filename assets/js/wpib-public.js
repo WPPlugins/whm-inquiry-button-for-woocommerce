@@ -153,11 +153,17 @@
     var $errBox = $container.find('.wpib-form-error');
 
     /* Quantity btns */
-    $form.on('click', '.wpib-qty-btn', function() {
-      var $inp = $(this).siblings('.wpib-qty-input');
-      var v    = parseInt($inp.val(), 10) || 1;
-      var dir  = $(this).data('dir');
-      $inp.val(Math.max(1, v + (dir === 'up' ? 1 : -1)));
+    $container.off('click.wpibqty').on('click.wpibqty', '.wpib-qty-btn', function(ev) {
+      ev.preventDefault();
+      var $inp = $(this).closest('.wpib-qty').find('.wpib-qty-input');
+      var v    = parseInt($inp.val(), 10);
+      if (isNaN(v) || v < 1) v = 1;
+      v += ($(this).data('dir') === 'up') ? 1 : -1;
+      $inp.val(Math.min(9999, Math.max(1, v))).trigger('change');
+    });
+    $container.off('blur.wpibqty').on('blur.wpibqty', '.wpib-qty-input', function() {
+      var v = parseInt($(this).val(), 10);
+      $(this).val(isNaN(v) || v < 1 ? 1 : Math.min(9999, v));
     });
 
     /* Input focus → clear error */

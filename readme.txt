@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
 Requires Plugins: woocommerce
-Stable tag: 2.0.0
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,9 @@ If you enable reCAPTCHA v3 (Pro feature), the plugin will connect to Google's re
 * Privacy Policy: https://policies.google.com/privacy
 
 == Changelog ==
+
+= 2.0.2 =
+* Fixed: quantity field increment/decrement buttons and invisible number when the Quantity field is enabled (theme style conflicts).
 
 = 1.0.0 =
 * Initial release

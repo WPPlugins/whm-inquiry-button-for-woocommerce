@@ -3,7 +3,7 @@
  * Plugin Name:       WHM Inquiry Button for WooCommerce
  * Plugin URI:        https://wpcod.online
  * Description:       A professional inquiry & quote management system for WooCommerce stores. Lets customers submit product inquiries and get email responses. Upgrade to Pro for Quote Cart, WhatsApp, Analytics, Follow-up automation, and more.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.0
  * Requires Plugins: woocommerce
  * Requires PHP:      8.0
@@ -29,7 +29,7 @@ add_action( 'before_woocommerce_init', function () {
 } );
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-define( 'WPIB_VERSION',      '2.0.1' );
+define( 'WPIB_VERSION',      '2.0.2' );
 define( 'WPIB_DB_VERSION',   '2.3.0' );
 define( 'WPIB_FILE',         __FILE__ );
 define( 'WPIB_PATH',         plugin_dir_path( __FILE__ ) );
